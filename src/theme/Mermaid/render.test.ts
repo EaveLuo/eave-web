@@ -28,7 +28,7 @@ test('nine diagrams survive overlapping initial light and persisted-dark renders
       ids.push(id);
       if (initial) { initial = false; started.resolve(); await finish.promise; }
       configs.push(`${text}:${theme}`);
-      return { svg: `<svg id="${id}" data-theme="${theme}"></svg>`, diagramType: 'flowchart' };
+      return { svg: `<svg id="${id}" data-theme="${theme}"></svg>`, diagramType: 'flowchart', width: 1, height: 1, warnings: [] };
     },
   }), () => {});
   let lightCurrent = true;
@@ -62,7 +62,7 @@ test('rerenders never remove a committed SVG while preserving each queued config
       dom.delete(id);
       await Promise.resolve();
       seen.push(String(theme));
-      return { svg: id, diagramType: 'flowchart' };
+      return { svg: id, diagramType: 'flowchart', width: 1, height: 1, warnings: [] };
     },
   }), () => {});
   const first = await render({ text: 'graph', config: { theme: 'default' }, isCurrent: current });
@@ -97,7 +97,7 @@ test('render failure cleans temporary DOM and does not poison the queue', async 
     initialize() {},
     async render(id, text) {
       if (text === 'invalid') throw new Error('parse failed');
-      return { svg: id, diagramType: 'flowchart' };
+      return { svg: id, diagramType: 'flowchart', width: 1, height: 1, warnings: [] };
     },
   }), (id) => { cleaned.push(id); });
   const failed = render({ text: 'invalid', config: {}, isCurrent: current });
