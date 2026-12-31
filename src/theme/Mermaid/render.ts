@@ -1,4 +1,10 @@
-import type { Mermaid, MermaidConfig, RenderResult } from 'mermaid';
+import type { MermaidConfig, RenderResult } from 'mermaid';
+
+// Use the SVG overload only: Mermaid 13 also exposes text-render overloads.
+type SvgRenderer = {
+  initialize: (config: MermaidConfig) => void;
+  render: (id: string, text: string) => Promise<RenderResult>;
+};
 
 type RenderRequest = {
   text: string;
@@ -10,7 +16,7 @@ type RenderRequest = {
 // IDs belong to render attempts, not components: Mermaid removes existing DOM
 // with the supplied ID, including a previously committed React-owned SVG.
 export function createMermaidRenderer(
-  load: () => Promise<Pick<Mermaid, 'initialize' | 'render'>>,
+  load: () => Promise<SvgRenderer>,
   cleanup: (id: string) => void,
 ): (request: RenderRequest) => Promise<RenderResult | null> {
   let queue: Promise<unknown> = Promise.resolve();
